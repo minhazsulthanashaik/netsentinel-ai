@@ -1,0 +1,39 @@
+config_version: "0.1.0"
+phase: "phase_0_design"
+
+split_strategy:
+  # Avoid random row splitting if it leaks near-duplicate flows or capture sessions.
+  preferred_order:
+    - "time_based"
+    - "capture_or_host_based"
+    - "stratified_group_fallback"
+  never_resample_test_set: true
+  fit_preprocessors_on_train_only: true
+
+supervised_models:
+  baselines:
+    - "majority_class"
+    - "rule_baseline"
+    - "logistic_regression"
+    - "random_forest"
+  primary_candidate: "xgboost"
+  selection_criterion: "validation_macro_f1_and_precision_recall_tradeoff"
+  primary_metrics:
+    - "macro_f1"
+    - "per_class_precision"
+    - "per_class_recall"
+    - "pr_auc"
+    - "confusion_matrix"
+
+unsupervised_models:
+  baseline: "isolation_forest"
+  optional_exploration:
+    - "dbscan"
+    - "hdbscan"
+  note: "Anomaly scores are deviation signals, not confirmed attack labels."
+
+deep_learning:
+  enabled: false
+  framework: "pytorch"
+  model_family: "lstm_or_temporal"
+  deferral_condition: "Defer until ordered time-window data is available and baseline models show a clear gap."

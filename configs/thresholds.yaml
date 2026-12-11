@@ -1,0 +1,46 @@
+policy_version: "0.1.0-illustrative"
+note: >
+  All numeric thresholds below are ILLUSTRATIVE placeholders for Phase 0/1 scaffolding.
+  Calibration and threshold tuning must be performed on validation data using operational
+  alert-volume and false-positive trade-offs—never hardcoded as universal truths or tuned
+  on the test set.
+
+anomaly_detection:
+  model_name: "isolation_forest"
+  # Direction convention to be locked in Phase 3: whether higher score = more anomalous
+  score_direction: "higher_is_more_anomalous"
+  illustrative_score_threshold: 0.65
+  target_max_alert_rate: 0.05
+
+supervised_classification:
+  min_actionable_confidence: 0.70
+
+severity_policy:
+  # Ordered from lowest to highest severity
+  levels:
+    - "informational"
+    - "low"
+    - "medium"
+    - "high"
+  default_level: "informational"
+  # Illustrative rule weights/conditions; refined in Phase 4
+  rules:
+    high:
+      requires_non_benign_or_high_anomaly: true
+      min_class_confidence: 0.85
+      min_anomaly_score: 0.85
+    medium:
+      min_class_confidence: 0.70
+      min_anomaly_score: 0.65
+    low:
+      min_class_confidence: 0.50
+      min_anomaly_score: 0.50
+
+alert_lifecycle:
+  allowed_review_statuses:
+    - "new"
+    - "investigating"
+    - "benign/false positive"
+    - "confirmed"
+    - "closed"
+  initial_status: "new"

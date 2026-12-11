@@ -1,0 +1,173 @@
+schema_version: "0.1.0"
+status: "draft-phase-0"
+primary_dataset: "CIC-IDS2017"
+secondary_datasets:
+  - "UNSW-NB15"
+  - "TON_IoT"
+
+# Rule: Training and inference must enforce the exact same canonical feature names,
+# types, and units. Do not invent missing fields or silently merge semantically
+# distinct columns without explicit documentation and mapping.
+canonical_features:
+  flow_volume:
+    - name: "fwd_packets"
+      dtype: "float64"
+      nullable: false
+      min_value: 0.0
+      description: "Number of packets in the forward direction"
+      cic_ids2017_source: "Total Fwd Packets"
+      unsw_nb15_source: "Spkts"
+      ton_iot_source: "src_pkts"
+    - name: "bwd_packets"
+      dtype: "float64"
+      nullable: false
+      min_value: 0.0
+      description: "Number of packets in the backward direction"
+      cic_ids2017_source: "Total Backward Packets"
+      unsw_nb15_source: "Dpkts"
+      ton_iot_source: "dst_pkts"
+    - name: "fwd_bytes"
+      dtype: "float64"
+      nullable: false
+      min_value: 0.0
+      description: "Total bytes transmitted in the forward direction"
+      cic_ids2017_source: "Total Length of Fwd Packets"
+      unsw_nb15_source: "Sbytes"
+      ton_iot_source: "src_bytes"
+    - name: "bwd_bytes"
+      dtype: "float64"
+      nullable: false
+      min_value: 0.0
+      description: "Total bytes transmitted in the backward direction"
+      cic_ids2017_source: "Total Length of Bwd Packets"
+      unsw_nb15_source: "Dbytes"
+      ton_iot_source: "dst_bytes"
+    - name: "total_flow_bytes"
+      dtype: "float64"
+      nullable: false
+      min_value: 0.0
+      description: "Combined forward and backward bytes in the flow"
+      cic_ids2017_source: "derived: fwd_bytes + bwd_bytes"
+      unsw_nb15_source: "derived: fwd_bytes + bwd_bytes"
+      ton_iot_source: "derived: fwd_bytes + bwd_bytes"
+
+  timing:
+    - name: "flow_duration"
+      dtype: "float64"
+      nullable: false
+      min_value: 0.0
+      description: "Duration of the flow (standardized unit to be locked in Phase 1 ETL)"
+      cic_ids2017_source: "Flow Duration"
+      unsw_nb15_source: "dur"
+      ton_iot_source: "duration"
+    - name: "flow_packets_per_sec"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Flow packet rate (packets per second)"
+      cic_ids2017_source: "Flow Packets/s"
+      unsw_nb15_source: "derived_or_rate"
+      ton_iot_source: "derived_or_rate"
+    - name: "flow_bytes_per_sec"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Flow byte rate (bytes per second)"
+      cic_ids2017_source: "Flow Bytes/s"
+      unsw_nb15_source: "derived_or_rate"
+      ton_iot_source: "derived_or_rate"
+    - name: "fwd_iat_mean"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Mean inter-arrival time between forward packets"
+      cic_ids2017_source: "Fwd IAT Mean"
+      unsw_nb15_source: "Sinpkt"
+      ton_iot_source: "null_if_unavailable"
+    - name: "bwd_iat_mean"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Mean inter-arrival time between backward packets"
+      cic_ids2017_source: "Bwd IAT Mean"
+      unsw_nb15_source: "Dinpkt"
+      ton_iot_source: "null_if_unavailable"
+
+  packet_shape:
+    - name: "pkt_len_mean"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Mean packet length across the flow"
+      cic_ids2017_source: "Packet Length Mean"
+      unsw_nb15_source: "smean_or_dmean_context"
+      ton_iot_source: "null_if_unavailable"
+    - name: "pkt_len_max"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Maximum packet length observed in the flow"
+      cic_ids2017_source: "Max Packet Length"
+      unsw_nb15_source: "null_if_unavailable"
+      ton_iot_source: "null_if_unavailable"
+    - name: "pkt_len_min"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Minimum packet length observed in the flow"
+      cic_ids2017_source: "Min Packet Length"
+      unsw_nb15_source: "null_if_unavailable"
+      ton_iot_source: "null_if_unavailable"
+    - name: "pkt_len_std"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Standard deviation of packet lengths in the flow"
+      cic_ids2017_source: "Packet Length Std"
+      unsw_nb15_source: "null_if_unavailable"
+      ton_iot_source: "null_if_unavailable"
+
+  tcp_behavior:
+    - name: "syn_flag_count"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Count of packets with TCP SYN flag set"
+      cic_ids2017_source: "SYN Flag Count"
+      unsw_nb15_source: "null_if_unavailable"
+      ton_iot_source: "null_if_unavailable"
+    - name: "ack_flag_count"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Count of packets with TCP ACK flag set"
+      cic_ids2017_source: "ACK Flag Count"
+      unsw_nb15_source: "null_if_unavailable"
+      ton_iot_source: "null_if_unavailable"
+    - name: "rst_flag_count"
+      dtype: "float64"
+      nullable: true
+      min_value: 0.0
+      description: "Count of packets with TCP RST flag set"
+      cic_ids2017_source: "RST Flag Count"
+      unsw_nb15_source: "null_if_unavailable"
+      ton_iot_source: "null_if_unavailable"
+
+  protocol_context:
+    - name: "protocol"
+      dtype: "string"
+      nullable: false
+      allowed_values: ["TCP", "UDP", "ICMP", "OTHER"]
+      description: "Normalized transport/network protocol identifier"
+      cic_ids2017_source: "Protocol"
+      unsw_nb15_source: "proto"
+      ton_iot_source: "proto"
+    - name: "dst_port"
+      dtype: "int64"
+      nullable: true
+      min_value: 0
+      max_value: 65535
+      description: "Destination port number when applicable"
+      cic_ids2017_source: "Destination Port"
+      unsw_nb15_source: "dsport"
+      ton_iot_source: "dst_port"
