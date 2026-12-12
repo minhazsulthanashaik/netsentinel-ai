@@ -30,3 +30,9 @@ artifacts/reports/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated model artifacts, reports, and runtime data
+artifacts/
+data/processed/
+data/alerts/
+data/analytics/
